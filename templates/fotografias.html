@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Fotografías | FAUNAVISION{% endblock %}
+{% block content %}
+<section class="page-hero compact"><span class="number">02</span><h1>Fotografías de animales detectados</h1><p>Galería generada automáticamente a partir de las capturas guardadas por el sistema.</p></section>
+<section class="section">
+  <div class="gallery">
+    {% for r in registros %}
+      <a class="photo-card" href="{{ url_for('captura', id_reg=r.id) }}" target="_blank">
+        <img src="{{ url_for('captura', id_reg=r.id) }}" alt="{{ r.animal }}">
+        <div><strong>{{ r.animal }}</strong><span>{{ r.fecha }} · {{ r.hora }} · confianza {{ '%.2f'|format(r.confianza or 0) }}</span></div>
+      </a>
+    {% else %}
+      <p class="empty">La galería está limpia. Inicia el motor de FAUNAVISION para registrar nuevas capturas.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

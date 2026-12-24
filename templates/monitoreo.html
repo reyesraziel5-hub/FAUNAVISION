@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Monitoreo | FAUNAVISION{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <span class="number">01</span>
+  <h1>Monitoreo para visitantes</h1>
+  <p>La vista proviene de la cámara CSI conectada a la Raspberry Pi 4. El motor de FAUNAVISION realiza la detección con Picamera2, OpenCV y YOLOv8n.</p>
+</section>
+
+<section class="section monitor-layout">
+  <div class="camera-box">
+    <div class="camera-toolbar">
+      <strong>Vista de cámara</strong>
+      <span id="liveLabel" class="live-dot">En vivo</span>
+    </div>
+    <img id="cameraStream" src="{{ url_for('video_feed') }}" alt="Transmisión de la cámara Raspberry Pi">
+  </div>
+  <aside class="config-panel">
+    <h2>Estado del sistema</h2>
+    <p><strong>Fuente:</strong> Raspberry Pi Camera / Picamera2</p>
+    <div class="system-status">
+      <span>Motor de detección</span>
+      <strong id="engineState">{{ estado.estado }}</strong>
+    </div>
+    <div class="system-status">
+      <span>Último animal</span>
+      <strong id="engineAnimal">{{ estado.animal }}</strong>
+    </div>
+    <div class="system-status">
+      <span>Confianza</span>
+      <strong id="engineConfidence">{{ '%.2f'|format(estado.confianza or 0) }}</strong>
+    </div>
+    <small>La cámara es controlada únicamente por el motor de FAUNAVISION. La página recibe una copia de la vista desde memoria RAM para evitar conflictos con Picamera2 y reducir escrituras en la microSD.</small>
+  </aside>
+</section>
+
+<section class="section">
+  <h2>Últimos eventos registrados</h2>
+  <div id="recentEvents" class="timeline">
+    {% for r in ultimos %}
+      <article><strong>{{ r.animal }}</strong><span>{{ r.fecha }} · {{ r.hora }} · confianza {{ '%.2f'|format(r.confianza or 0) }}</span></article>
+    {% else %}
+      <p class="empty">Sin eventos por el momento.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>startLiveRefresh();</script>{% endblock %}

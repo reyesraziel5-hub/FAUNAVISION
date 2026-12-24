@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Molino de las Flores | FAUNAVISION{% endblock %}
+{% block content %}
+<section class="page-hero molino-hero">
+  <div>
+    <span class="number">04</span>
+    <h1>Molino de las Flores, Texcoco</h1>
+    <p>El proyecto se plantea para apoyar el monitoreo de fauna en un entorno con valor natural, histórico y cultural. La página utiliza colores inspirados en la vegetación del parque, los muros antiguos de la ex hacienda y el verde tecnológico de FAUNAVISION.</p>
+  </div>
+</section>
+
+<section class="section two-col">
+  <div>
+    <h2>Contexto del sitio</h2>
+    <p>El Molino de las Flores es un espacio emblemático de Texcoco donde conviven áreas verdes, construcciones históricas, senderos, zonas rocosas y espacios visitados por estudiantes, familias e investigadores. Por sus condiciones naturales, es un punto ideal para demostrar un sistema de monitoreo no invasivo.</p>
+    <p>FAUNAVISION busca registrar evidencia visual de fauna sin requerir observación manual constante, ayudando a generar datos útiles sobre presencia, horarios y frecuencia de avistamientos.</p>
+  </div>
+  <div class="image-grid">
+    {% for img in molino_imgs[:4] %}<img src="{{ url_for('static', filename='img/molino/' ~ img) }}" alt="Molino de las Flores">{% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2>Paleta de colores del sistema</h2>
+  <div class="palette">
+    <article><i style="background:#08281e"></i><strong>Verde profundo</strong><span>Se usa en encabezado y pie para dar identidad institucional, contraste y sensación de monitoreo serio.</span></article>
+    <article><i style="background:#0b3b2b"></i><strong>Verde bosque</strong><span>Representa vegetación, reserva natural y monitoreo ambiental.</span></article>
+    <article><i style="background:#1f8a52"></i><strong>Verde hoja</strong><span>Se aplica en botones, estadísticas y elementos activos para comunicar vida y conservación.</span></article>
+    <article><i style="background:#2ecc71"></i><strong>Verde tecnológico</strong><span>Conecta la identidad del logo con innovación, sensores e IA.</span></article>
+    <article><i style="background:#f7f4e9"></i><strong>Blanco cálido</strong><span>Da limpieza visual y permite que la información sea fácil de leer.</span></article>
+    <article><i style="background:#c58b45"></i><strong>Terracota histórico</strong><span>Inspirado en muros, cantera y tonos arquitectónicos del Molino.</span></article>
+    <article><i style="background:#6e5a43"></i><strong>Piedra antigua</strong><span>Hace referencia a ruinas, caminos y estructuras patrimoniales.</span></article>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Galería del entorno</h2>
+  <div class="molino-gallery">
+    {% for img in molino_imgs %}<img src="{{ url_for('static', filename='img/molino/' ~ img) }}" alt="Molino de las Flores">{% endfor %}
+  </div>
+</section>
+{% endblock %}

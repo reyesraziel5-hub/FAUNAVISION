@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Resumen | FAUNAVISION{% endblock %}
+{% block content %}
+<section class="page-hero compact"><span class="number">03</span><h1>Resumen de fauna registrada</h1><p>Conteos y registros consultables para visitantes de la reserva.</p></section>
+<section class="stats-grid">
+  <article><small>Total</small><strong>{{ resumen.total }}</strong></article>
+  <article><small>Más detectado</small><strong>{{ resumen.animal_mas_detectado }}</strong></article>
+  <article><small>Confianza promedio</small><strong>{{ resumen.confianza_promedio }}</strong></article>
+  <article><small>Ubicación</small><strong>Texcoco</strong></article>
+</section>
+<section class="section two-col">
+  <div>
+    <h2>Detecciones por especie</h2>
+    <div class="bars">
+      {% for animal, total in resumen.conteo.items() %}
+        <div><span>{{ animal }}</span><strong>{{ total }}</strong><i style="width: {{ 15 + total * 12 }}px"></i></div>
+      {% else %}<p class="empty">Sin datos para mostrar.</p>{% endfor %}
+    </div>
+  </div>
+  <div>
+    <h2>Historial reciente</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Fecha</th><th>Hora</th><th>Animal</th><th>Confianza</th><th>Foto</th></tr></thead>
+        <tbody>{% for r in registros %}<tr><td>{{ r.id }}</td><td>{{ r.fecha }}</td><td>{{ r.hora }}</td><td>{{ r.animal }}</td><td>{{ '%.2f'|format(r.confianza or 0) }}</td><td><a href="{{ url_for('captura', id_reg=r.id) }}" target="_blank">Ver</a></td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

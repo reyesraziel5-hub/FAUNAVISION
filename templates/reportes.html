@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Reportes | FAUNAVISION{% endblock %}
+{% block content %}
+<section class="page-hero compact"><span class="number">06</span><h1>Reportes públicos</h1><p>Los archivos se generan automáticamente cuando el motor del sistema registra nuevas detecciones.</p></section>
+<section class="section report-grid">
+  <article><h2>Excel de historial</h2><p>Tabla con detecciones, fecha, hora, animal, confianza, nitidez, score y ruta de imagen.</p>{% if excel %}<a class="btn primary" href="{{ url_for('download', tipo='excel') }}">Descargar Excel</a>{% else %}<span class="badge muted">No disponible todavía</span>{% endif %}</article>
+  <article><h2>Word con evidencia</h2><p>Documento con el detalle de las detecciones e imágenes registradas.</p>{% if word %}<a class="btn primary" href="{{ url_for('download', tipo='word') }}">Descargar Word</a>{% else %}<span class="badge muted">No disponible todavía</span>{% endif %}</article>
+</section>
+{% endblock %}

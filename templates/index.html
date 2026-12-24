@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Inicio | FAUNAVISION{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Reserva Natural · Texcoco</span>
+    <h1>Monitoreo inteligente para proteger la fauna del Molino de las Flores.</h1>
+    <p>FAUNAVISION registra evidencia fotográfica de animales mediante detección automática, análisis con visión artificial y almacenamiento de eventos para consulta pública.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ url_for('monitoreo') }}">Ver monitoreo</a>
+      <a class="btn ghost" href="{{ url_for('molino') }}">Conocer el sitio</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <img src="{{ url_for('static', filename='img/logo_faunavision.png') }}" alt="Logo FAUNAVISION">
+  </div>
+</section>
+
+<section class="stats-grid auto-refresh-stats">
+  <article><small>Total de detecciones</small><strong data-stat="total">{{ resumen.total }}</strong></article>
+  <article><small>Animal más detectado</small><strong data-stat="animal">{{ resumen.animal_mas_detectado }}</strong></article>
+  <article><small>Confianza promedio</small><strong data-stat="confianza">{{ resumen.confianza_promedio }}</strong></article>
+  <article><small>Estado público</small><strong class="live-dot">Sistema activo</strong></article>
+</section>
+
+<section class="section two-col">
+  <div>
+    <span class="number">01</span>
+    <h2>Problemática que atiende</h2>
+    <p>En zonas naturales como el Molino de las Flores, la observación manual puede ser limitada, poco constante e invasiva. También existen condiciones de baja conectividad, espacios abiertos y presencia de vegetación que dificultan obtener evidencia útil de fauna.</p>
+    <p>FAUNAVISION busca reducir la captura de imágenes irrelevantes y facilitar el registro de especies mediante un sistema autónomo, visual y consultable por visitantes.</p>
+  </div>
+  <div class="image-stack">
+    <img src="{{ url_for('static', filename='img/molino/entrada_molino.png') }}" alt="Entrada Molino de Flores">
+    <img src="{{ url_for('static', filename='img/molino/paisaje_molino.png') }}" alt="Paisaje Molino de Flores">
+  </div>
+</section>
+
+<section class="section">
+  <span class="number">02</span>
+  <h2>Últimas fotografías registradas</h2>
+  <div class="gallery mini-gallery">
+    {% for r in ultimos %}
+      <a class="photo-card" href="{{ url_for('captura', id_reg=r.id) }}" target="_blank">
+        <img src="{{ url_for('captura', id_reg=r.id) }}" alt="{{ r.animal }}">
+        <div><strong>{{ r.animal }}</strong><span>{{ r.fecha }} · {{ r.hora }}</span></div>
+      </a>
+    {% else %}
+      <p class="empty">Aún no hay registros. Cuando el sistema detecte fauna, las fotografías aparecerán aquí.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

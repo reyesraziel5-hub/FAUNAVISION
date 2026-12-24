@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Arquitectura | FAUNAVISION{% endblock %}
+{% block content %}
+<section class="page-hero compact"><span class="number">05</span><h1>Arquitectura funcional del sistema</h1><p>Proceso real del prototipo autónomo de monitoreo fotográfico.</p></section>
+<section class="section">
+  <div class="flow">
+    <article><b>1</b><h3>Detecta movimiento</h3><p>El sensor o la cámara identifican actividad en el entorno.</p></article>
+    <article><b>2</b><h3>Captura ráfaga</h3><p>El sistema toma una ráfaga rápida de 10 imágenes.</p></article>
+    <article><b>3</b><h3>La IA analiza</h3><p>Identifica el animal y selecciona la mejor fotografía por calidad y nitidez.</p></article>
+    <article><b>4</b><h3>Envía información</h3><p>La evidencia y los datos del evento se transmiten por señal inalámbrica.</p></article>
+  </div>
+</section>
+<section class="section two-col">
+  <div><h2>¿Para qué sirve?</h2><p>Sirve para obtener evidencia fotográfica útil de animales sin vigilancia manual constante. Esto permite apoyar actividades de conservación, educación ambiental, investigación académica y seguimiento de biodiversidad.</p></div>
+  <div><h2>Componentes principales</h2><ul class="clean-list"><li>Cámara de monitoreo</li><li>Visión artificial</li><li>Base de datos SQLite</li><li>Dashboard web público</li><li>Exportación automática de reportes</li><li>Alimentación proyectada con energía solar</li></ul></div>
+</section>
+{% endblock %}
