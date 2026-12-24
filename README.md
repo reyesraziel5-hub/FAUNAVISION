@@ -32,3 +32,8 @@ Camera traps generate thousands of images that researchers must review manually.
 
 ## Project status
 February 2026 – February 2027. Lead developer: Miguel Raziel Reyes Catarino, Tecnológico de Estudios Superiores de Chimalhuacán (TESCHI).
+
+## Sample detections
+![Cat detection](capturas_animaless/cat.jpg)
+![Dog detection](capturas_animaless/dog.jpg)
+![Sheep detection](capturas_animaless/sheep.jpg)
